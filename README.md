@@ -162,9 +162,9 @@ grep "^ Execution Time:" resultados/completo.txt > resultados/tiempos.txt
 
 | Caso | Mediana de *Execution Time* |
 |---|---|
-| Sin índice (seq scan) | 0.243 ms |
-| B-tree | 0.038 ms |
-| Skip List | 0.102 ms |
+| Sin índice (seq scan) | 0.414 ms |
+| B-tree | 0.040 ms |
+| Skip List | 0.045 ms |
 
 Detalle, condiciones y limitaciones en [`docs/resultados-benchmark.md`](docs/resultados-benchmark.md).
 

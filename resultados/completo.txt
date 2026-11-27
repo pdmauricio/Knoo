@@ -1,0 +1,355 @@
+===== corrida 1 =====
+============================================================
+ BENCHMARK  –  skip list vs B-tree vs seq scan
+ Dataset: bench_items (10 000 filas)
+============================================================
+ANALYZE
+
+--- CASO 1: Sequential Scan (sin índice) ---
+SET
+SET
+SET
+                                                QUERY PLAN                                                
+----------------------------------------------------------------------------------------------------------
+ Seq Scan on bench_items  (cost=0.00..189.00 rows=1 width=8) (actual time=0.008..0.432 rows=1.00 loops=1)
+   Filter: (valor = 742945)
+   Rows Removed by Filter: 9999
+   Buffers: shared hit=64
+ Planning:
+   Buffers: shared hit=18
+ Planning Time: 0.185 ms
+ Execution Time: 0.477 ms
+(8 rows)
+
+
+--- CASO 2: B-tree Index Scan ---
+DROP INDEX
+SET
+SET
+SET
+                                                           QUERY PLAN                                                           
+--------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using idx_bench_btree on bench_items  (cost=0.29..8.30 rows=1 width=8) (actual time=0.040..0.040 rows=1.00 loops=1)
+   Index Cond: (valor = 742945)
+   Index Searches: 1
+   Buffers: shared hit=1 read=2
+ Planning:
+   Buffers: shared hit=5 dirtied=1
+ Planning Time: 0.099 ms
+ Execution Time: 0.060 ms
+(8 rows)
+
+
+--- CASO 3: Skip List Index ---
+DROP INDEX
+psql:/benchmark.sql:40: NOTICE:  skiplistbuild: Pagina raiz (Bloque 0) inicializada en el disco exitosamente.
+CREATE INDEX
+ANALYZE
+SET
+SET
+SET
+                                                             QUERY PLAN                                                              
+-------------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using idx_bench_skiplist on bench_items  (cost=57.15..61.17 rows=1 width=8) (actual time=0.027..0.028 rows=1.00 loops=1)
+   Index Cond: (valor = 742945)
+   Index Searches: 0
+   Buffers: shared hit=33
+ Planning:
+   Buffers: shared hit=8
+ Planning Time: 0.074 ms
+ Execution Time: 0.039 ms
+(8 rows)
+
+CREATE INDEX
+RESET
+RESET
+RESET
+
+============================================================
+ Copia los "Execution Time: X ms" de arriba en la tabla
+ comparativa del README/informe.
+============================================================
+===== corrida 2 =====
+============================================================
+ BENCHMARK  –  skip list vs B-tree vs seq scan
+ Dataset: bench_items (10 000 filas)
+============================================================
+ANALYZE
+
+--- CASO 1: Sequential Scan (sin índice) ---
+SET
+SET
+SET
+                                                QUERY PLAN                                                
+----------------------------------------------------------------------------------------------------------
+ Seq Scan on bench_items  (cost=0.00..189.00 rows=1 width=8) (actual time=0.008..0.355 rows=1.00 loops=1)
+   Filter: (valor = 742945)
+   Rows Removed by Filter: 9999
+   Buffers: shared hit=64
+ Planning:
+   Buffers: shared hit=17 read=1
+ Planning Time: 0.178 ms
+ Execution Time: 0.380 ms
+(8 rows)
+
+
+--- CASO 2: B-tree Index Scan ---
+DROP INDEX
+SET
+SET
+SET
+                                                           QUERY PLAN                                                           
+--------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using idx_bench_btree on bench_items  (cost=0.29..8.30 rows=1 width=8) (actual time=0.019..0.020 rows=1.00 loops=1)
+   Index Cond: (valor = 742945)
+   Index Searches: 1
+   Buffers: shared hit=1 read=2
+ Planning:
+   Buffers: shared hit=6
+ Planning Time: 0.102 ms
+ Execution Time: 0.036 ms
+(8 rows)
+
+
+--- CASO 3: Skip List Index ---
+DROP INDEX
+psql:/benchmark.sql:40: NOTICE:  skiplistbuild: Pagina raiz (Bloque 0) inicializada en el disco exitosamente.
+CREATE INDEX
+ANALYZE
+SET
+SET
+SET
+                                                             QUERY PLAN                                                              
+-------------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using idx_bench_skiplist on bench_items  (cost=57.15..61.17 rows=1 width=8) (actual time=0.024..0.026 rows=1.00 loops=1)
+   Index Cond: (valor = 742945)
+   Index Searches: 0
+   Buffers: shared hit=41
+ Planning:
+   Buffers: shared hit=8
+ Planning Time: 0.070 ms
+ Execution Time: 0.036 ms
+(8 rows)
+
+CREATE INDEX
+RESET
+RESET
+RESET
+
+============================================================
+ Copia los "Execution Time: X ms" de arriba en la tabla
+ comparativa del README/informe.
+============================================================
+===== corrida 3 =====
+============================================================
+ BENCHMARK  –  skip list vs B-tree vs seq scan
+ Dataset: bench_items (10 000 filas)
+============================================================
+ANALYZE
+
+--- CASO 1: Sequential Scan (sin índice) ---
+SET
+SET
+SET
+                                                QUERY PLAN                                                
+----------------------------------------------------------------------------------------------------------
+ Seq Scan on bench_items  (cost=0.00..189.00 rows=1 width=8) (actual time=0.008..0.387 rows=1.00 loops=1)
+   Filter: (valor = 742945)
+   Rows Removed by Filter: 9999
+   Buffers: shared hit=64
+ Planning:
+   Buffers: shared hit=17 read=1
+ Planning Time: 0.147 ms
+ Execution Time: 0.414 ms
+(8 rows)
+
+
+--- CASO 2: B-tree Index Scan ---
+DROP INDEX
+SET
+SET
+SET
+                                                           QUERY PLAN                                                           
+--------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using idx_bench_btree on bench_items  (cost=0.29..8.30 rows=1 width=8) (actual time=0.019..0.020 rows=1.00 loops=1)
+   Index Cond: (valor = 742945)
+   Index Searches: 1
+   Buffers: shared hit=1 read=2
+ Planning:
+   Buffers: shared hit=6
+ Planning Time: 0.086 ms
+ Execution Time: 0.038 ms
+(8 rows)
+
+
+--- CASO 3: Skip List Index ---
+DROP INDEX
+psql:/benchmark.sql:40: NOTICE:  skiplistbuild: Pagina raiz (Bloque 0) inicializada en el disco exitosamente.
+CREATE INDEX
+ANALYZE
+SET
+SET
+SET
+                                                             QUERY PLAN                                                              
+-------------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using idx_bench_skiplist on bench_items  (cost=57.15..61.17 rows=1 width=8) (actual time=0.035..0.037 rows=1.00 loops=1)
+   Index Cond: (valor = 742945)
+   Index Searches: 0
+   Buffers: shared hit=44
+ Planning:
+   Buffers: shared hit=8
+ Planning Time: 0.072 ms
+ Execution Time: 0.048 ms
+(8 rows)
+
+CREATE INDEX
+RESET
+RESET
+RESET
+
+============================================================
+ Copia los "Execution Time: X ms" de arriba en la tabla
+ comparativa del README/informe.
+============================================================
+===== corrida 4 =====
+============================================================
+ BENCHMARK  –  skip list vs B-tree vs seq scan
+ Dataset: bench_items (10 000 filas)
+============================================================
+ANALYZE
+
+--- CASO 1: Sequential Scan (sin índice) ---
+SET
+SET
+SET
+                                                QUERY PLAN                                                
+----------------------------------------------------------------------------------------------------------
+ Seq Scan on bench_items  (cost=0.00..189.00 rows=1 width=8) (actual time=0.009..0.439 rows=1.00 loops=1)
+   Filter: (valor = 742945)
+   Rows Removed by Filter: 9999
+   Buffers: shared hit=64
+ Planning:
+   Buffers: shared hit=17 read=1
+ Planning Time: 0.181 ms
+ Execution Time: 0.468 ms
+(8 rows)
+
+
+--- CASO 2: B-tree Index Scan ---
+DROP INDEX
+SET
+SET
+SET
+                                                           QUERY PLAN                                                           
+--------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using idx_bench_btree on bench_items  (cost=0.29..8.30 rows=1 width=8) (actual time=0.026..0.026 rows=1.00 loops=1)
+   Index Cond: (valor = 742945)
+   Index Searches: 1
+   Buffers: shared hit=1 read=2
+ Planning:
+   Buffers: shared hit=6
+ Planning Time: 0.086 ms
+ Execution Time: 0.044 ms
+(8 rows)
+
+
+--- CASO 3: Skip List Index ---
+DROP INDEX
+psql:/benchmark.sql:40: NOTICE:  skiplistbuild: Pagina raiz (Bloque 0) inicializada en el disco exitosamente.
+CREATE INDEX
+ANALYZE
+SET
+SET
+SET
+                                                             QUERY PLAN                                                              
+-------------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using idx_bench_skiplist on bench_items  (cost=57.15..61.17 rows=1 width=8) (actual time=0.033..0.035 rows=1.00 loops=1)
+   Index Cond: (valor = 742945)
+   Index Searches: 0
+   Buffers: shared hit=48
+ Planning:
+   Buffers: shared hit=8
+ Planning Time: 0.079 ms
+ Execution Time: 0.045 ms
+(8 rows)
+
+CREATE INDEX
+RESET
+RESET
+RESET
+
+============================================================
+ Copia los "Execution Time: X ms" de arriba en la tabla
+ comparativa del README/informe.
+============================================================
+===== corrida 5 =====
+============================================================
+ BENCHMARK  –  skip list vs B-tree vs seq scan
+ Dataset: bench_items (10 000 filas)
+============================================================
+ANALYZE
+
+--- CASO 1: Sequential Scan (sin índice) ---
+SET
+SET
+SET
+                                                QUERY PLAN                                                
+----------------------------------------------------------------------------------------------------------
+ Seq Scan on bench_items  (cost=0.00..189.00 rows=1 width=8) (actual time=0.007..0.386 rows=1.00 loops=1)
+   Filter: (valor = 742945)
+   Rows Removed by Filter: 9999
+   Buffers: shared hit=64
+ Planning:
+   Buffers: shared hit=17 read=1
+ Planning Time: 0.133 ms
+ Execution Time: 0.410 ms
+(8 rows)
+
+
+--- CASO 2: B-tree Index Scan ---
+DROP INDEX
+SET
+SET
+SET
+                                                           QUERY PLAN                                                           
+--------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using idx_bench_btree on bench_items  (cost=0.29..8.30 rows=1 width=8) (actual time=0.023..0.023 rows=1.00 loops=1)
+   Index Cond: (valor = 742945)
+   Index Searches: 1
+   Buffers: shared hit=1 read=2
+ Planning:
+   Buffers: shared hit=6
+ Planning Time: 0.079 ms
+ Execution Time: 0.040 ms
+(8 rows)
+
+
+--- CASO 3: Skip List Index ---
+DROP INDEX
+psql:/benchmark.sql:40: NOTICE:  skiplistbuild: Pagina raiz (Bloque 0) inicializada en el disco exitosamente.
+CREATE INDEX
+ANALYZE
+SET
+SET
+SET
+                                                             QUERY PLAN                                                              
+-------------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using idx_bench_skiplist on bench_items  (cost=57.15..61.17 rows=1 width=8) (actual time=0.035..0.036 rows=1.00 loops=1)
+   Index Cond: (valor = 742945)
+   Index Searches: 0
+   Buffers: shared hit=38
+ Planning:
+   Buffers: shared hit=8
+ Planning Time: 0.112 ms
+ Execution Time: 0.047 ms
+(8 rows)
+
+CREATE INDEX
+RESET
+RESET
+RESET
+
+============================================================
+ Copia los "Execution Time: X ms" de arriba en la tabla
+ comparativa del README/informe.
+============================================================

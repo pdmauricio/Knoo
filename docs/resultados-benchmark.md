@@ -7,9 +7,9 @@
 
 | Caso | Mediana de Execution Time |
 |---|---|
-| Sin índice (seq scan) | 0.243 ms |
-| B-tree | 0.038 ms |
-| Skip List | 0.102 ms |
+| Sin índice (seq scan) | 0.414 ms |
+| B-tree | 0.040 ms |
+| Skip List | 0.045 ms |
 
 Datos crudos: `resultados/tiempos.txt`. Planes completos: `resultados/completo.txt`.
 
