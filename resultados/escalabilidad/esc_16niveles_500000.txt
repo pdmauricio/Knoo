@@ -1,0 +1,73 @@
+Timing is on.
+ setseed 
+---------
+ 
+(1 row)
+
+Time: 0.604 ms
+DROP TABLE
+Time: 0.287 ms
+NOTICE:  table "esc" does not exist, skipping
+CREATE TABLE
+Time: 6.686 ms
+INSERT 0 500000
+Time: 878.916 ms
+ANALYZE
+Time: 38.820 ms
+=== CONSTRUCCION del indice skiplist (ver Time:) ===
+NOTICE:  skiplistbuild: Pagina raiz (Bloque 0) inicializada en el disco exitosamente.
+CREATE INDEX
+Time: 64798.605 ms (01:04.799)
+ tamano_skiplist | paginas 
+-----------------+---------
+ 3906 MB         |  500001
+(1 row)
+
+Time: 5.357 ms
+SET
+Time: 0.145 ms
+=== BUSQUEDA por igualdad (fijarse en Execution Time y Buffers) ===
+                                                   QUERY PLAN                                                    
+-----------------------------------------------------------------------------------------------------------------
+ Index Scan using esc_sl on esc  (cost=79.73..83.74 rows=1 width=8) (actual time=0.330..0.331 rows=1.00 loops=1)
+   Index Cond: (valor = 250000)
+   Index Searches: 0
+   Buffers: shared hit=55 read=11 written=3
+ Planning:
+   Buffers: shared hit=7 read=11 dirtied=1 written=3
+ Planning Time: 2.305 ms
+ Execution Time: 0.397 ms
+(8 rows)
+
+Time: 4.385 ms
+=== RANGO de 100 claves ===
+                                                         QUERY PLAN                                                         
+----------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=84.02..84.03 rows=1 width=8) (actual time=17.897..17.897 rows=1.00 loops=1)
+   Buffers: shared hit=74 read=189 written=48
+   ->  Index Scan using esc_sl on esc  (cost=79.73..83.74 rows=109 width=0) (actual time=0.013..17.861 rows=100.00 loops=1)
+         Index Cond: ((valor >= 250000) AND (valor <= 250099))
+         Index Searches: 0
+         Buffers: shared hit=74 read=189 written=48
+ Planning:
+   Buffers: shared hit=16 read=2 written=1
+ Planning Time: 0.567 ms
+ Execution Time: 17.935 ms
+(10 rows)
+
+Time: 19.882 ms
+RESET
+Time: 0.112 ms
+DROP INDEX
+Time: 561.378 ms
+=== B-tree de referencia ===
+CREATE INDEX
+Time: 199.949 ms
+ tamano_btree 
+--------------
+ 11 MB
+(1 row)
+
+Time: 0.309 ms
+DROP INDEX
+Time: 4.798 ms
