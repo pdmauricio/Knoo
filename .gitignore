@@ -15,3 +15,5 @@ node_modules/
 *.so
 *.bc
 skiplistPrueba/skiplist
+
+scripts/datos_distribuido/
