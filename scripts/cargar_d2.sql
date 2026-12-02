@@ -16,9 +16,9 @@ CREATE TABLE d2_500k (valor INT NOT NULL);
 CREATE TABLE d2_1m   (valor INT NOT NULL);
 
 \echo '=== 1. Cargando datasets D2 con COPY ==='
-\copy d2_100k (valor) FROM '/home/leo/Knoo/scripts/datasets/D2_random_100k.csv' WITH (FORMAT csv, HEADER true);
-\copy d2_500k (valor) FROM '/home/leo/Knoo/scripts/datasets/D2_random_500k.csv' WITH (FORMAT csv, HEADER true);
-\copy d2_1m   (valor) FROM '/home/leo/Knoo/scripts/datasets/D2_random_1M.csv'   WITH (FORMAT csv, HEADER true);
+\copy d2_100k (valor) FROM '/tmp/datasets/D2_random_100k.csv' WITH (FORMAT csv, HEADER true);
+\copy d2_500k (valor) FROM '/tmp/datasets/D2_random_500k.csv' WITH (FORMAT csv, HEADER true);
+\copy d2_1m   (valor) FROM '/tmp/datasets/D2_random_1M.csv'   WITH (FORMAT csv, HEADER true);
 
 ANALYZE d2_100k;
 ANALYZE d2_500k;
