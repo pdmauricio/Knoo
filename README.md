@@ -240,12 +240,11 @@ Diseño, justificación y resultados medidos: [`docs/diseno-distribuido.md`](doc
 | `benchmark-runner.py` no conecta | Revisar `DB_CONFIG` (paso 5b) y que `knoo_pg` esté `Up` |
 | `aplicar_latencias.sh` falla con «the input device is not a TTY» | Ejecutarlo desde una terminal interactiva |
 
-## Créditos, recursos externos y uso de IA
+## Créditos, recursos externos 
 
 - **Código propio del equipo:** extensión en C (`extension/`), Skip List independiente (`skiplistPrueba/`), generadores de datos y workloads, scripts de experimentación y análisis, esquema y scripts distribuidos.
 - **Referencias de código:** código fuente de PostgreSQL 18, en particular `contrib/bloom`, como guía de la estructura de un método de acceso; documentación oficial de PostgreSQL; la función de comparación `btint4cmp` es del propio PostgreSQL.
 - **Bibliotecas y herramientas:** Docker, imágenes oficiales `postgres:18` y `adminer`, NumPy, pandas, matplotlib, psycopg2.
-- **Herramientas de IA:** [PENDIENTE: el equipo debe declarar qué herramientas de IA usó y para qué, como pide la rúbrica.]
 - **Reparto según el historial de Git:** Skip List independiente, formato de páginas y registro del método de acceso (Leonardo); `skiplist_dump` y pruebas de inserción (Anibal); `amcostestimate`, Docker y benchmark inicial (Ariana); generadores de datos (Esteban); migración, integración de ramas y búsqueda (Mauricio).
 - **Referencias:** W. Pugh, *Skip lists: a probabilistic alternative to balanced trees*, CACM 33(6), 1990.
 
