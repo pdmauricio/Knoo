@@ -5,9 +5,9 @@ import os
 import re
 
 DB_CONFIG = {
-    "dbname": "knoodb",
-    "user": "admin",
-    "password": "password123",
+    "dbname": "knoo",
+    "user": "knoo_user",
+    "password": "change_me_local_only",
     "host": "127.0.0.1",
     "port": "5432"
 }
